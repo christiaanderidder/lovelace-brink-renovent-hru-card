@@ -17,7 +17,7 @@ import {
   mdiGauge,
 } from '@mdi/js';
 import { customElement, state } from 'lit/decorators.js';
-import { HassEntity } from 'home-assistant-js-websocket';
+import { HassEntityState } from 'home-assistant-js-websocket';
 import {
   HomeAssistant,
   ButtonEvent,
@@ -45,21 +45,21 @@ export class BrinkRenoventHruCard extends LitElement {
 
   @state() private deviceId?: string;
 
-  @state() private fanModeRead?: HassEntity;
-  @state() private fanModeWrite?: HassEntity;
-  @state() private outdoorAirTemperature?: HassEntity;
-  @state() private indoorAirTemperature?: HassEntity;
-  @state() private bypassValvePositionRead?: HassEntity;
-  @state() private bypassValvePositionWrite?: HassEntity;
-  @state() private airFlow?: HassEntity;
-  @state() private airFilter?: HassEntity;
+  @state() private fanModeRead?: HassEntityState;
+  @state() private fanModeWrite?: HassEntityState;
+  @state() private outdoorAirTemperature?: HassEntityState;
+  @state() private indoorAirTemperature?: HassEntityState;
+  @state() private bypassValvePositionRead?: HassEntityState;
+  @state() private bypassValvePositionWrite?: HassEntityState;
+  @state() private airFlow?: HassEntityState;
+  @state() private airFilter?: HassEntityState;
 
   // CO2 demand mode sensors
-  @state() private zoneValvePosition?: HassEntity;
-  @state() private co2Level1?: HassEntity;
-  @state() private co2Level2?: HassEntity;
-  @state() private co2Level3?: HassEntity;
-  @state() private co2Level4?: HassEntity;
+  @state() private zoneValvePosition?: HassEntityState;
+  @state() private co2Level1?: HassEntityState;
+  @state() private co2Level2?: HassEntityState;
+  @state() private co2Level3?: HassEntityState;
+  @state() private co2Level4?: HassEntityState;
 
   private ha?: HomeAssistant;
 
@@ -224,11 +224,11 @@ export class BrinkRenoventHruCard extends LitElement {
     `;
   }
 
-  private entityStateClass(entity?: HassEntity) {
+  private entityStateClass(entity?: HassEntityState) {
     return entity ? 'state-available' : 'state-unavailable';
   }
 
-  private renderTemperature(entity?: HassEntity) {
+  private renderTemperature(entity?: HassEntityState) {
     if (!entity) return '0.0';
     return entity.state + entity.attributes.unit_of_measurement;
   }
@@ -251,7 +251,7 @@ export class BrinkRenoventHruCard extends LitElement {
     `;
   }
 
-  private renderZoneValvePosition(entity?: HassEntity) {
+  private renderZoneValvePosition(entity?: HassEntityState) {
     if (!entity) return;
 
     return html`
@@ -261,7 +261,7 @@ export class BrinkRenoventHruCard extends LitElement {
     `;
   }
 
-  private renderAirFlow(entity?: HassEntity) {
+  private renderAirFlow(entity?: HassEntityState) {
     if (!entity) return;
 
     return html`
@@ -272,7 +272,7 @@ export class BrinkRenoventHruCard extends LitElement {
     `;
   }
 
-  public renderBypassValvePosition(readEntity?: HassEntity, writeEntity?: HassEntity) {
+  public renderBypassValvePosition(readEntity?: HassEntityState, writeEntity?: HassEntityState) {
     if (!readEntity) return;
 
     const entity = writeEntity || readEntity;
@@ -293,7 +293,7 @@ export class BrinkRenoventHruCard extends LitElement {
     `;
   }
 
-  public renderAirFilterState(entity?: HassEntity) {
+  public renderAirFilterState(entity?: HassEntityState) {
     if (!entity) return;
 
     return html`
@@ -304,7 +304,7 @@ export class BrinkRenoventHruCard extends LitElement {
     `;
   }
 
-  private renderCO2Level(entity?: HassEntity) {
+  private renderCO2Level(entity?: HassEntityState) {
     if (!entity) return;
 
     return html`

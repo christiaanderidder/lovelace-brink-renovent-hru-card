@@ -1,6 +1,6 @@
 import {
-  HassEntity,
-  HassEntities,
+  HassEntityState,
+  HassEntityStates,
   HassServices,
   HassConfig,
   HassServiceTarget,
@@ -8,8 +8,8 @@ import {
   MessageBase,
 } from 'home-assistant-js-websocket';
 
-// Re-export HassEntity for convenience
-export type { HassEntity };
+// Re-export HassEntityState for convenience
+export type { HassEntityState };
 
 /**
  * Home Assistant user information
@@ -26,7 +26,7 @@ export interface HassUser {
  * Based on the official HA frontend types, but only including what's needed for custom cards
  */
 export interface HomeAssistant {
-  states: HassEntities;
+  states: HassEntityStates;
   services: HassServices;
   config: HassConfig;
   user: HassUser;
@@ -111,7 +111,7 @@ export interface ButtonEvent extends MouseEvent {
 }
 
 export interface ButtonEventTarget extends EventTarget {
-  entity: HassEntity;
+  entity: HassEntityState;
   value?: string;
 }
 
